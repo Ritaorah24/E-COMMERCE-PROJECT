@@ -1,0 +1,37 @@
+import express from "express";
+import dotenv from "dotenv";
+import cors from "cors"
+import authRoutes from "./routes/authRoute.js";
+import connectDb from "./config/db.js";
+import productRoutes from "./routes/productRoute.js";
+import cartRoutes from "./routes/cartRoute.js";
+import orderRoutes from "./routes/orderRoute.js";
+// import errorHandler from "./middleware/errorHandler.js";
+
+dotenv.config();
+
+const app = express()
+const PORT = process.env.PORT || 2026
+connectDb()
+
+// middleware 
+app.use(express.json());
+app.use(cors())
+// app.use(errorHandler)
+
+
+//ROUTES
+app.use("/auth",authRoutes)
+app.use('/products',productRoutes)
+app.use('/cart',cartRoutes)
+app.use('/order',orderRoutes)
+
+
+
+app.get('/', (req,res) => {
+    res.json({message: "welcome to Rity's Fashion Store"})
+});
+
+app.listen(PORT, () => {
+    console.log(`server is running on port ${PORT}`)
+})
